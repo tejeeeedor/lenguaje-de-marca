@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Auditoría IT | TechCloud Solutions S.L.</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-light: #e0f2fe;
+            --cyan: #06b6d4;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--cyan), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            font-size: 0.65rem;
+            color: var(--cyan);
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: var(--cyan);
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-login:hover {
+            background: var(--cyan);
+            color: var(--primary);
+        }
+
+        /* HERO CABECERA AUDITORÍA */
+        .audit-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .audit-hero .badge {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .audit-hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .audit-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: -2rem auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .audit-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .audit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* FORMULARIO */
+        .form-section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 700;
+            margin: 1.5rem 0 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        /* CHECKBOX CARDS DE SERVICIOS */
+        .services-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .services-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-option {
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            background: var(--bg-light);
+        }
+
+        .service-option:hover {
+            border-color: var(--accent);
+        }
+
+        .service-option.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .service-option input {
+            margin-top: 0.25rem;
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+        }
+
+        .service-option strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--primary);
+        }
+
+        .service-option small {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+            display: block;
+        }
+
+        /* URGENCIA */
+        .urgency-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .urgency-pill {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 0.65rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .urgency-pill.active-normal {
+            border-color: var(--success);
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .urgency-pill.active-alta {
+            border-color: var(--warning);
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .urgency-pill.active-critica {
+            border-color: var(--danger);
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), #0369a1);
+            color: var(--white);
+            border: none;
+            padding: 0.95rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+        }
+
+        /* PANEL LATERAL DE RESUMEN */
+        .summary-card {
+            position: sticky;
+            top: 90px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+        }
+
+        .summary-card .card-title {
+            color: var(--white);
+        }
+
+        .summary-card .card-subtitle {
+            color: #94a3b8;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .summary-item span:first-child {
+            color: #94a3b8;
+        }
+
+        .summary-item span:last-child {
+            font-weight: 600;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .summary-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 1rem 0;
+        }
+
+        .summary-tag {
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            color: var(--cyan);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .team-note {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .team-note strong {
+            color: var(--cyan);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* TICKET GENERADO */
+        .ticket-box {
+            display: none;
+            background: #ecfdf5;
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            color: #065f46;
+        }
+
+        .ticket-box h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ticket-code {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--cyan);
+            font-family: monospace;
+            padding: 0.35rem 0.8rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        /* MODAL LOGIN */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* COOKIE BANNER */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(6, 182, 212, 0.4);
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            z-index: 1500;
+        }
+
+        .cookie-banner p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            max-width: 780px;
+        }
+
+        .cookie-actions {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .btn-cookie-accept {
+            background: var(--cyan);
+            color: var(--primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-cookie-reject {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.88rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">TC</div>
+                <div class="logo-text">
+                    <h1>TechCloud Solutions</h1>
+                    <span>INNOVATE • CONNECT • GROW</span>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="btn-back">← Volver al inicio</a>
+                <button class="btn-login" id="openLoginBtn">Iniciar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO AUDITORÍA -->
+    <section class="audit-hero">
+        <span class="badge">CONSULTORÍA Y AUDITORÍA TÉCNICA PARA PYMES</span>
+        <h2>Solicitud de Auditoría IT & Ciberseguridad</h2>
+        <p>Analizamos tu infraestructura de red, servidores, bases de datos y seguridad informática para diseñar una solución a medida de tu empresa.</p>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <div class="audit-grid">
+            <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+            <div class="card">
+                <h3 class="card-title">📋 Datos del Estudio Técnico</h3>
+                <p class="card-subtitle">Completa los parámetros de tu PYME para asignarte un equipo especialista de TechCloud Solutions S.L.</p>
+
+                <form id="auditForm">
+                    <div class="form-section-title">1. Información de la Empresa</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="companyName">Nombre de la PYME *</label>
+                            <input type="text" id="companyName" placeholder="Ej. Distribuciones Levante S.L." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactName">Persona de Contacto *</label>
+                            <input type="text" id="contactName" placeholder="Nombre y apellidos" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactEmail">Correo Corporativo *</label>
+                            <input type="email" id="contactEmail" placeholder="contacto@empresa.es" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Teléfono de Contacto</label>
+                            <input type="tel" id="contactPhone" placeholder="+34 600 000 000">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">2. Infraestructura Actual</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workstations">Número de puestos de trabajo</label>
+                            <input type="number" id="workstations" min="1" max="500" value="15">
+                        </div>
+                        <div class="form-group">
+                            <label for="osPreference">Entorno de Sistemas Operativos</label>
+                            <select id="osPreference">
+                                <option value="Mixto (Windows + Linux)">Mixto (Windows + Linux)</option>
+                                <option value="Windows (Estaciones y Server)">Windows (Estaciones y Server)</option>
+                                <option value="Linux (Red Hat / Ubuntu / Debian)">Linux (Red Hat / Ubuntu / Debian)</option>
+                                <option value="Sin infraestructura definida">Sin infraestructura definida</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">3. Áreas a Auditar o Implementar</div>
+                    <div class="services-selector" id="servicesSelector">
+                        <label class="service-option selected">
+                            <input type="checkbox" value="Ciberseguridad y Auditoría" checked>
+                            <div>
+                                <strong>Ciberseguridad y Auditoría</strong>
+                                <small>Análisis de vulnerabilidades, copias y protección.</small>
+                            </div>
+                        </label>
+
+                        <label class="service-option">
+                            <input type="checkbox" value="Redes LAN/WAN y Servidores">
+                            <div>
+                                <strong>Redes LAN/WAN y Servidores</strong>
+                                <small>Cableado, direccionamiento IP, switches y racks.</small>
+                            </div>
+                        </label>
+
+                        <label class="service-option">
+                            <input type="checkbox" value="Software y Bases de Datos">
+                            <div>
+                                <strong>Software y Bases de Datos</strong>
+                                <small>Gestión SQL, ERP interno y optimización.</small>
+                            </div>
+                        </label>
+
+                        <label class="service-option">
+                            <input type="checkbox" value="Desarrollo y Mantenimiento Web">
+                            <div>
+                                <strong>Desarrollo y Mantenimiento Web</strong>
+                                <small>Web corporativa, portal interno y diagnóstico.</small>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="form-section-title">4. Prioridad y Observaciones</div>
+                    <div class="form-group">
+                        <label>Nivel de Urgencia</label>
+                        <div class="urgency-group" id="urgencyGroup">
+                            <div class="urgency-pill active-normal" data-level="Planificada (Normal)">🟢 Planificada</div>
+                            <div class="urgency-pill" data-level="Prioritaria (Alta)">🟡 Prioritaria</div>
+                            <div class="urgency-pill" data-level="Incidencia Crítica">🔴 Crítica</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Detalles adicionales de tu infraestructura o incidencia</label>
+                        <textarea id="notes" rows="3" placeholder="Describe brevemente tus servidores actuales, problemas de red o necesidades..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Generar Solicitud de Auditoría</button>
+                </form>
+
+                <!-- RESULTADO / TICKET -->
+                <div class="ticket-box" id="ticketBox">
+                    <h4>✅ Solicitud registrada correctamente</h4>
+                    <p>Nuestro departamento de <strong>Ventas y Ciberseguridad/Auditoría</strong> ha recibido tu informe preliminar.</p>
+                    <div class="ticket-code" id="ticketNumber">TC-AUD-2026-0000</div>
+                    <p style="font-size: 0.88rem; margin-top: 0.4rem;" id="ticketDetails"></p>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: RESUMEN EN TIEMPO REAL -->
+            <aside class="card summary-card">
+                <h3 class="card-title">📊 Resumen de Solicitud</h3>
+                <p class="card-subtitle">Vista previa dinámica de tu informe técnico</p>
+
+                <div class="summary-item">
+                    <span>Empresa:</span>
+                    <span id="sumCompany">Sin especificar</span>
+                </div>
+                <div class="summary-item">
+                    <span>Puestos a cubrir:</span>
+                    <span id="sumWorkstations">15 equipos</span>
+                </div>
+                <div class="summary-item">
+                    <span>Entorno SO:</span>
+                    <span id="sumOS">Mixto (Windows + Linux)</span>
+                </div>
+                <div class="summary-item">
+                    <span>Prioridad:</span>
+                    <span id="sumUrgency">Planificada (Normal)</span>
+                </div>
+
+                <div style="margin-top: 1rem; font-size: 0.85rem; color: #94a3b8;">Áreas seleccionadas:</div>
+                <div class="summary-tags" id="sumTags">
+                    <span class="summary-tag">Ciberseguridad y Auditoría</span>
+                </div>
+
+                <div class="team-note">
+                    <strong>Equipo asignado en TechCloud:</strong>
+                    Contamos con 10 especialistas en Ventas y Ciberseguridad/Auditoría respaldados por nuestros departamentos de Sistemas/Redes (10) y Desarrollo/BBDD (15).
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- MODAL DE INICIO DE SESIÓN -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeLoginBtn">×</button>
+            <h3 style="color: var(--primary); margin-bottom: 0.3rem;">Acceso Portal TechCloud</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.2rem;">Inicia sesión para vincular la auditoría a tu cuenta de cliente o empleado.</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUser">Usuario o Correo</label>
+                    <input type="text" id="loginUser" placeholder="usuario@techcloud.es" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">Contraseña</label>
+                    <input type="password" id="loginPass" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Entrar al Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BANNER DE COOKIES -->
+    <div class="cookie-banner" id="cookieBanner">
+        <p>🍪 Utilizamos cookies propias para recordar tu sesión y preferencias técnicas de auditoría en <strong>TechCloud Solutions S.L.</strong></p>
+        <div class="cookie-actions">
+            <button class="btn-cookie-reject" id="rejectCookies">Solo necesarias</button>
+            <button class="btn-cookie-accept" id="acceptCookies">Aceptar todas</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 TechCloud Solutions S.L. — Consultoría y Gestión de Servicios IT para PYMES.</p>
+    </footer>
+
+    <script>
+        // --- SINCRONIZACIÓN DE RESUMEN EN TIEMPO REAL ---
+        const companyInput = document.getElementById('companyName');
+        const workstationsInput = document.getElementById('workstations');
+        const osSelect = document.getElementById('osPreference');
+        const servicesSelector = document.getElementById('servicesSelector');
+        const urgencyGroup = document.getElementById('urgencyGroup');
+
+        const sumCompany = document.getElementById('sumCompany');
+        const sumWorkstations = document.getElementById('sumWorkstations');
+        const sumOS = document.getElementById('sumOS');
+        const sumUrgency = document.getElementById('sumUrgency');
+        const sumTags = document.getElementById('sumTags');
+
+        let selectedUrgency = 'Planificada (Normal)';
+
+        companyInput.addEventListener('input', () => {
+            sumCompany.textContent = companyInput.value.trim() || 'Sin especificar';
+        });
+
+        workstationsInput.addEventListener('input', () => {
+            const val = workstationsInput.value || 0;
+            sumWorkstations.textContent = `${val} equipos`;
+        });
+
+        osSelect.addEventListener('change', () => {
+            sumOS.textContent = osSelect.value;
+        });
+
+        // Selección visual de checkboxes de servicios
+        servicesSelector.querySelectorAll('.service-option').forEach(option => {
+            const checkbox = option.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('change', () => {
+                option.classList.toggle('selected', checkbox.checked);
+                updateServiceTags();
+            });
+        });
+
+        function updateServiceTags() {
+            const checked = Array.from(servicesSelector.querySelectorAll('input:checked')).map(cb => cb.value);
+            if (checked.length === 0) {
+                sumTags.innerHTML = '<span class="summary-tag" style="opacity:0.6;">Ninguna seleccionada</span>';
+            } else {
+                sumTags.innerHTML = checked.map(val => `<span class="summary-tag">${val}</span>`).join('');
+            }
+        }
+
+        // Selección de urgencia
+        urgencyGroup.querySelectorAll('.urgency-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                urgencyGroup.querySelectorAll('.urgency-pill').forEach(p => {
+                    p.classList.remove('active-normal', 'active-alta', 'active-critica');
+                });
+                const level = pill.dataset.level;
+                selectedUrgency = level;
+                sumUrgency.textContent = level;
+
+                if (level.includes('Normal')) pill.classList.add('active-normal');
+                else if (level.includes('Alta')) pill.classList.add('active-alta');
+                else pill.classList.add('active-critica');
+            });
+        });
+
+        // Envío del formulario y generación de ticket
+        document.getElementById('auditForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const randomId = Math.floor(1000 + Math.random() * 9000);
+            const ticketCode = `TC-AUD-2026-${randomId}`;
+
+            document.getElementById('ticketNumber').textContent = ticketCode;
+            document.getElementById('ticketDetails').textContent =
+                `Empresa: ${companyInput.value} | Puestos: ${workstationsInput.value} | Prioridad: ${selectedUrgency}. Te contactaremos en ${document.getElementById('contactEmail').value}.`;
+
+            const ticketBox = document.getElementById('ticketBox');
+            ticketBox.style.display = 'block';
+            ticketBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // --- LOGIN MODAL ---
+        const loginModal = document.getElementById('loginModal');
+        const openLoginBtn = document.getElementById('openLoginBtn');
+        const closeLoginBtn = document.getElementById('closeLoginBtn');
+
+        function refreshUserUI() {
+            const savedUser = localStorage.getItem('techcloud_user');
+            if (savedUser) {
+                openLoginBtn.textContent = `👤 ${savedUser} (Salir)`;
+            } else {
+                openLoginBtn.textContent = 'Iniciar Sesión';
+            }
+        }
+
+        openLoginBtn.addEventListener('click', () => {
+            const savedUser = localStorage.getItem('techcloud_user');
+            if (savedUser) {
+                localStorage.removeItem('techcloud_user');
+                refreshUserUI();
+            } else {
+                loginModal.classList.add('open');
+            }
+        });
+
+        closeLoginBtn.addEventListener('click', () => loginModal.classList.remove('open'));
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) loginModal.classList.remove('open');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            if (user) {
+                localStorage.setItem('techcloud_user', user);
+                refreshUserUI();
+                loginModal.classList.remove('open');
+            }
+        });
+
+        refreshUserUI();
+
+        // --- COOKIES ---
+        const cookieBanner = document.getElementById('cookieBanner');
+        if (!localStorage.getItem('techcloud_cookies')) {
+            cookieBanner.style.display = 'flex';
+        }
+
+        document.getElementById('acceptCookies').addEventListener('click', () => {
+            localStorage.setItem('techcloud_cookies', 'all');
+            cookieBanner.style.display = 'none';
+        });
+
+        document.getElementById('rejectCookies').addEventListener('click', () => {
+            localStorage.setItem('techcloud_cookies', 'necessary');
+            cookieBanner.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
